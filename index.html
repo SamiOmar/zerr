@@ -3,41 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zerr – Stories for Sleep & Deep Questions</title>
-<meta name="description" content="Zerr – calm bedtime stories, sleep meditations and big philosophical questions, gently told. New episodes every week.">
+<title>Zerr – True Stories That Sound Impossible</title>
+<meta name="description" content="Zerr (@Zerr-k) – true survival stories and 'what if' scenarios, hand-drawn and told second by second. Every story is real. New episode every week.">
+<meta property="og:title" content="Zerr – True Stories That Sound Impossible">
+<meta property="og:description" content="Real survival stories, hand-drawn. Every story is true. New episode every week.">
+<meta property="og:type" content="website">
 <style>
   /* ============================================================
      FARBEN & GRUNDLAGEN
      ============================================================ */
   :root {
-    --nacht: #0b1026;
-    --nacht-hell: #141b3d;
-    --karte: #1a2350;
-    --gold: #f5d67b;
-    --text: #e8eaf6;
-    --text-leise: #9aa3c7;
+    --bg:       #0d0f1a;
+    --bg-mid:   #141126;
+    --bg-warm:  #1c1526;
+    --karte:    #1b2138;
+    --karte-rand: #2a3352;
+    --amber:    #ffb23e;
+    --amber-hell:#ffd58a;
+    --rot:      #e8503a;
+    --text:     #f0f1f7;
+    --text-leise:#99a0b8;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: Georgia, 'Times New Roman', serif;
-    background: linear-gradient(180deg, var(--nacht) 0%, #1a1440 60%, #241a4f 100%);
+    font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-mid) 55%, var(--bg-warm) 100%);
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
   }
 
-  /* Sterne im Hintergrund */
-  .sterne {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  /* aufsteigende Funken/Staub im Hintergrund */
+  .funken { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .funke {
+    position: absolute; bottom: -10px; border-radius: 50%;
+    background: var(--amber); opacity: 0;
+    animation: steigen linear infinite;
   }
-  .stern {
-    position: absolute; background: #fff; border-radius: 50%;
-    animation: funkeln 3s infinite ease-in-out;
+  @keyframes steigen {
+    0%   { transform: translateY(0) scale(1); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(-100vh) scale(0.4); opacity: 0; }
   }
-  @keyframes funkeln {
-    0%, 100% { opacity: 0.2; }
-    50% { opacity: 0.9; }
+  @media (prefers-reduced-motion: reduce) {
+    .funke, .held { animation: none !important; }
   }
 
   main, header, footer { position: relative; z-index: 1; }
@@ -45,317 +56,363 @@
   /* ============================================================
      KOPFBEREICH
      ============================================================ */
-  header {
-    text-align: center;
-    padding: 90px 20px 60px;
-    position: relative;
-  }
-  .doodle-wolke { top: 60px; left: 6%; width: 90px; }
-  .doodle-sternschnuppe { top: 110px; right: 8%; width: 80px; }
-  @media (max-width: 600px) {
-    .doodle-wolke, .doodle-sternschnuppe { display: none; }
-  }
-  .mond {
-    width: 200px;
-    max-width: 60vw;
-    height: auto;
-    display: inline-block;
+  header { text-align: center; padding: 70px 20px 46px; position: relative; }
+  .doodle { position: absolute; opacity: 0.45; pointer-events: none; }
+  .doodle-berg { top: 70px; left: 6%; width: 120px; }
+  .doodle-frage { top: 90px; right: 7%; width: 70px; }
+  @media (max-width: 700px) { .doodle-berg, .doodle-frage { display: none; } }
+
+  .held {
+    width: 200px; max-width: 62vw; height: auto; display: inline-block;
     animation: schweben 6s infinite ease-in-out;
-    filter: drop-shadow(0 0 25px rgba(245, 214, 123, 0.5));
+    filter: drop-shadow(0 0 22px rgba(255, 178, 62, 0.35));
   }
-  /* Handgezeichnete Stickman-Figuren */
-  .figur {
-    display: block;
-    margin: 0 auto 12px;
-    width: 110px;
-    height: auto;
-    opacity: 0.95;
-  }
-  .doodle {
-    position: absolute;
-    opacity: 0.5;
-    pointer-events: none;
-  }
-  @keyframes schweben {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
+  @keyframes schweben { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
   h1 {
-    font-size: clamp(32px, 6vw, 56px);
-    margin-top: 18px;
-    color: var(--gold);
-    font-weight: normal;
-    letter-spacing: 1px;
+    font-size: clamp(40px, 9vw, 74px);
+    margin-top: 10px; color: var(--amber);
+    font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .handle {
+    display: inline-block; margin-top: 6px; font-size: 15px; letter-spacing: 1px;
+    color: var(--text-leise); border: 1px solid var(--karte-rand);
+    padding: 5px 15px; border-radius: 30px; background: rgba(27,33,56,0.6);
   }
   .untertitel {
-    margin-top: 14px;
-    font-size: clamp(16px, 2.5vw, 20px);
-    color: var(--text-leise);
-    max-width: 560px;
-    margin-left: auto; margin-right: auto;
-    line-height: 1.6;
-    font-style: italic;
+    margin: 18px auto 0; font-size: clamp(16px, 2.5vw, 21px);
+    color: var(--text-leise); max-width: 600px; line-height: 1.6;
   }
+  .knopf-reihe { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
   .kanal-knopf {
-    display: inline-block;
-    margin-top: 32px;
-    background: var(--gold);
-    color: #2a2105;
-    text-decoration: none;
-    padding: 14px 34px;
-    border-radius: 40px;
-    font-size: 17px;
-    font-family: inherit;
+    display: inline-block; text-decoration: none;
+    background: var(--amber); color: #241500;
+    padding: 15px 32px; border-radius: 40px; font-size: 17px; font-weight: 700;
     transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 4px 20px rgba(245, 214, 123, 0.35);
+    box-shadow: 0 4px 22px rgba(255, 178, 62, 0.35);
   }
-  .kanal-knopf:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 28px rgba(245, 214, 123, 0.55);
+  .kanal-knopf:hover { transform: translateY(-2px); box-shadow: 0 7px 30px rgba(255, 178, 62, 0.55); }
+  .kanal-knopf.zweit {
+    background: transparent; color: var(--amber);
+    border: 2px solid var(--amber); box-shadow: none;
   }
+  .kanal-knopf.zweit:hover { background: rgba(255,178,62,0.12); box-shadow: none; }
 
   /* ============================================================
-     VIDEO-BEREICH
+     ABSCHNITTE
      ============================================================ */
-  section {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 40px 20px;
-  }
+  section { max-width: 1100px; margin: 0 auto; padding: 46px 20px; }
   h2 {
-    font-size: clamp(24px, 4vw, 34px);
-    color: var(--gold);
-    font-weight: normal;
-    text-align: center;
-    margin-bottom: 36px;
+    font-size: clamp(24px, 4vw, 34px); color: var(--amber);
+    font-weight: 800; text-align: center; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;
   }
   h2::after {
-    content: "";
-    display: block;
-    width: 70px; height: 2px;
-    background: var(--gold);
-    margin: 14px auto 0;
-    opacity: 0.5;
+    content: ""; display: block; width: 70px; height: 3px;
+    background: var(--amber); margin: 14px auto 0; opacity: 0.6; border-radius: 3px;
   }
+  .abschnitt-text {
+    text-align: center; color: var(--text-leise); font-size: 15px;
+    margin: 18px auto 30px; max-width: 520px; line-height: 1.6;
+  }
+  .figur { display: block; margin: 0 auto 6px; width: 96px; height: auto; }
+
+  /* Langvideos */
   .video-gitter {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 28px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px;
   }
   .video-karte {
-    background: var(--karte);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-    transition: transform 0.25s;
+    background: var(--karte); border: 1px solid var(--karte-rand);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45); transition: transform 0.25s, border-color 0.25s;
+    display: flex; flex-direction: column;
   }
-  .video-karte:hover { transform: translateY(-5px); }
-  .video-rahmen {
-    position: relative;
-    padding-bottom: 56.25%; /* 16:9 */
-    height: 0;
+  .video-karte:hover { transform: translateY(-5px); border-color: var(--amber); }
+  .video-rahmen { position: relative; padding-bottom: 56.25%; height: 0; }
+  .video-rahmen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .karte-text { padding: 16px 18px 18px; }
+  .karte-titel { font-size: 16px; font-weight: 700; line-height: 1.45; color: var(--text); }
+  .karte-marke {
+    display: inline-block; margin-bottom: 9px; font-size: 11px; letter-spacing: 1.4px;
+    text-transform: uppercase; color: var(--amber); font-weight: 700;
   }
-  .video-rahmen iframe {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    border: 0;
+
+  /* Shorts (Hochformat) */
+  .shorts-gitter {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px;
   }
+  .short-karte {
+    background: var(--karte); border: 1px solid var(--karte-rand);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45); transition: transform 0.25s, border-color 0.25s;
+  }
+  .short-karte:hover { transform: translateY(-5px); border-color: var(--rot); }
+  .short-rahmen { position: relative; padding-bottom: 177.78%; height: 0; }
+  .short-rahmen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
   .hinweis-leer {
-    text-align: center;
-    color: var(--text-leise);
-    font-style: italic;
-    line-height: 1.7;
-    padding: 30px;
-    border: 1px dashed rgba(154, 163, 199, 0.4);
-    border-radius: 16px;
+    text-align: center; color: var(--text-leise); line-height: 1.7; padding: 30px;
+    border: 1px dashed rgba(154,163,199,0.4); border-radius: 16px;
   }
 
-  /* ============================================================
-     ÜBER-BEREICH
-     ============================================================ */
+  /* Nächste Folge */
+  .naechste {
+    max-width: 640px; margin: 0 auto; text-align: center;
+    background: rgba(27,33,56,0.55); border: 1px solid var(--karte-rand);
+    border-radius: 18px; padding: 30px 26px;
+  }
+  .naechste .label {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--rot); font-weight: 800;
+  }
+  .naechste .titel {
+    font-size: clamp(19px, 3.4vw, 25px); font-weight: 800; margin: 10px 0 12px; color: var(--amber-hell);
+  }
+  .naechste p { color: var(--text-leise); line-height: 1.7; font-size: 15px; }
+
   .ueber-text {
-    text-align: center;
-    color: var(--text-leise);
-    line-height: 1.9;
-    font-size: 17px;
-    max-width: 650px;
-    margin: 0 auto;
+    text-align: center; color: var(--text-leise); line-height: 1.9;
+    font-size: 17px; max-width: 660px; margin: 0 auto;
   }
+  .ueber-text b { color: var(--amber-hell); font-weight: 700; }
 
-  footer {
-    text-align: center;
-    padding: 50px 20px 40px;
-    color: var(--text-leise);
-    font-size: 14px;
-  }
-  footer a { color: var(--gold); text-decoration: none; }
+  footer { text-align: center; padding: 50px 20px 40px; color: var(--text-leise); font-size: 14px; }
+  footer a { color: var(--amber); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 
-<div class="sterne" id="sterne"></div>
+<div class="funken" id="funken"></div>
 
 <header>
-  <!-- kleine gekritzelte Wolke -->
-  <svg class="doodle doodle-wolke" viewBox="0 0 100 55" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#e8eaf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M18,42 Q6,42 8,32 Q10,23 20,25 Q22,12 36,13 Q48,13 50,22 Q62,16 68,26 Q80,24 80,34 Q80,43 68,42 Z"/>
+  <!-- gekritzelte Berge -->
+  <svg class="doodle doodle-berg" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#99a0b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4,64 L34,20 L52,46 L72,12 L104,64 Z"/>
+    <path d="M28,28 l6,5 -6,4"/>
   </svg>
-  <!-- Sternschnuppe -->
-  <svg class="doodle doodle-sternschnuppe" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#f5d67b" stroke-width="2.6" stroke-linecap="round">
-    <path d="M10,50 Q40,32 68,18"/>
-    <path d="M18,56 Q44,40 66,28" opacity="0.6"/>
-    <path d="M78,14 l3,7 7,1 -5,5 1,7 -6,-3 -6,3 1,-7 -5,-5 7,-1 Z" fill="#f5d67b" stroke="none"/>
+  <!-- großes Fragezeichen -->
+  <svg class="doodle doodle-frage" viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#ffb23e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14,24 Q14,8 32,8 Q50,8 50,26 Q50,40 32,46 L32,58"/>
+    <circle cx="32" cy="76" r="3.5" fill="#ffb23e" stroke="none"/>
   </svg>
-  <!-- Stickman schläft auf dem Mond -->
-  <svg class="mond" viewBox="0 0 230 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Mondsichel -->
-    <path d="M110,20 A72,72 0 1,0 110,164 A88,88 0 0,1 110,20 Z"
-          fill="rgba(245,214,123,0.25)" stroke="#f5d67b" stroke-width="4"/>
-    <!-- Kopf -->
-    <circle cx="150" cy="52" r="15" stroke="#e8eaf6" stroke-width="3.2"/>
-    <!-- geschlossene Augen -->
-    <path d="M142,51 q3,3.5 6,0" stroke="#e8eaf6" stroke-width="2.4"/>
-    <path d="M152,51 q3,3.5 6,0" stroke="#e8eaf6" stroke-width="2.4"/>
-    <!-- Lächeln -->
-    <path d="M146,59 q4,3 8,0" stroke="#e8eaf6" stroke-width="2.4"/>
-    <!-- Körper, an den Mond gelehnt -->
-    <path d="M142,65 Q128,84 122,104" stroke="#e8eaf6" stroke-width="3.2"/>
-    <!-- Arme, gemütlich verschränkt -->
-    <path d="M138,73 Q148,81 143,91" stroke="#e8eaf6" stroke-width="3"/>
-    <path d="M135,78 Q127,87 131,95" stroke="#e8eaf6" stroke-width="3"/>
-    <!-- Beine, baumeln am Mond entlang -->
-    <path d="M122,104 Q131,118 124,134" stroke="#e8eaf6" stroke-width="3.2"/>
-    <path d="M122,104 Q112,120 117,137" stroke="#e8eaf6" stroke-width="3.2"/>
-    <!-- Füße -->
-    <path d="M124,134 l8,4" stroke="#e8eaf6" stroke-width="3"/>
-    <path d="M117,137 l8,3" stroke="#e8eaf6" stroke-width="3"/>
-    <!-- Zzz -->
-    <text x="172" y="46" fill="#f5d67b" font-size="22" font-family="Georgia, serif" font-style="italic" stroke="none">Z</text>
-    <text x="188" y="32" fill="#f5d67b" font-size="16" font-family="Georgia, serif" font-style="italic" stroke="none">z</text>
-    <text x="200" y="21" fill="#f5d67b" font-size="12" font-family="Georgia, serif" font-style="italic" stroke="none">z</text>
+
+  <!-- Held: Strichfigur mit roter Kappe blickt hinauf zum Fragezeichen -->
+  <svg class="held" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150,40 Q150,16 178,16 Q206,16 206,44 Q206,66 178,76 L178,96" stroke="#ffb23e" stroke-width="9"/>
+    <circle cx="178" cy="118" r="5.5" fill="#ffb23e" stroke="none"/>
+    <circle cx="78" cy="70" r="26" stroke="#f0f1f7" stroke-width="3.4"/>
+    <path d="M52,64 Q60,40 90,44 Q104,46 104,60 Z" fill="#e8503a" stroke="#e8503a" stroke-width="2"/>
+    <path d="M104,60 q16,-2 24,4" stroke="#e8503a" stroke-width="4"/>
+    <circle cx="72" cy="66" r="2.6" fill="#f0f1f7" stroke="none"/>
+    <circle cx="86" cy="66" r="2.6" fill="#f0f1f7" stroke="none"/>
+    <circle cx="79" cy="80" r="3" stroke="#f0f1f7" stroke-width="2.2"/>
+    <path d="M78,96 Q76,124 78,150" stroke="#f0f1f7" stroke-width="3.4"/>
+    <path d="M78,108 Q58,120 52,134" stroke="#f0f1f7" stroke-width="3.2"/>
+    <path d="M78,108 Q100,116 112,104" stroke="#f0f1f7" stroke-width="3.2"/>
+    <path d="M78,150 Q68,168 60,182" stroke="#f0f1f7" stroke-width="3.4"/>
+    <path d="M78,150 Q88,168 96,182" stroke="#f0f1f7" stroke-width="3.4"/>
   </svg>
+
   <h1>Zerr</h1>
-  <p class="untertitel">Calm stories for sleep – and big questions to fall asleep to.<br>Close your eyes, wonder, and drift away.</p>
-  <!-- ⬇️ HIER deinen YouTube-Kanal-Link eintragen ⬇️ -->
-  <a class="kanal-knopf" href="https://www.youtube.com/channel/UC2UtMHvZtDHKvmhFZCzZBdA" target="_blank">▶ Visit our YouTube Channel</a>
+  <div class="handle">@Zerr-k</div>
+  <p class="untertitel">True stories that sound impossible — but really happened.<br>Hand-drawn, told one heartbeat at a time.</p>
+  <div class="knopf-reihe" id="knopf-reihe">
+    <a class="kanal-knopf" href="https://www.youtube.com/@Zerr-k" target="_blank" rel="noopener">▶ YouTube Channel</a>
+  </div>
 </header>
 
 <main>
   <section id="episodes">
-    <!-- Stickman mit Kopfhörern -->
-    <svg class="figur" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#e8eaf6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="70" cy="48" r="24"/>
-      <!-- Kopfhörer -->
-      <path d="M46,40 Q70,8 94,40" stroke="#f5d67b" stroke-width="4"/>
-      <circle cx="45" cy="49" r="7" fill="#f5d67b" stroke="none"/>
-      <circle cx="95" cy="49" r="7" fill="#f5d67b" stroke="none"/>
-      <!-- geschlossene, glückliche Augen -->
-      <path d="M56,47 q4,4 8,0" stroke-width="2.6"/>
-      <path d="M76,47 q4,4 8,0" stroke-width="2.6"/>
-      <path d="M63,59 q7,5 14,0" stroke-width="2.6"/>
-      <!-- Körper -->
-      <path d="M70,72 Q68,92 70,112"/>
-      <!-- Arme -->
-      <path d="M70,80 Q54,92 50,103"/>
-      <path d="M70,80 Q86,92 90,103"/>
-      <!-- Beine -->
+    <!-- Strichfigur mit weit aufgerissenen Augen (gespannt) -->
+    <svg class="figur" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#f0f1f7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="70" cy="50" r="24"/>
+      <path d="M45,44 Q54,20 84,24 Q98,26 98,40 Z" fill="#e8503a" stroke="#e8503a" stroke-width="2"/>
+      <path d="M98,40 q14,-2 20,4" stroke="#e8503a" stroke-width="3.6"/>
+      <circle cx="62" cy="50" r="4"/>
+      <circle cx="80" cy="50" r="4"/>
+      <ellipse cx="71" cy="63" rx="4" ry="5"/>
+      <path d="M70,74 Q68,94 70,112"/>
+      <path d="M70,82 Q54,94 50,105"/>
+      <path d="M70,82 Q86,94 90,105"/>
       <path d="M70,112 Q61,127 55,140"/>
       <path d="M70,112 Q79,127 85,140"/>
-      <!-- Noten -->
-      <text x="106" y="34" fill="#f5d67b" font-size="18" stroke="none">♪</text>
-      <text x="114" y="62" fill="#f5d67b" font-size="14" stroke="none">♫</text>
-      <text x="14" y="44" fill="#f5d67b" font-size="15" stroke="none">♪</text>
+      <path d="M108,40 l9,-4M110,52 l9,1M104,28 l6,-6" stroke="#ffb23e" stroke-width="2.4"/>
     </svg>
-    <h2>Our Episodes</h2>
+    <h2>Full Stories</h2>
+    <p class="abschnitt-text">Every episode drops you inside a real moment. All documented. All true.</p>
     <div class="video-gitter" id="video-gitter"></div>
   </section>
 
+  <section id="shorts">
+    <h2>Shorts</h2>
+    <p class="abschnitt-text">The moments that hit hardest — in under a minute.</p>
+    <div class="shorts-gitter" id="shorts-gitter"></div>
+  </section>
+
+  <section id="next">
+    <div class="naechste">
+      <div class="label">Coming next</div>
+      <div class="titel" id="naechste-titel"></div>
+      <p id="naechste-text"></p>
+    </div>
+  </section>
+
   <section id="about">
-    <!-- Winkender Stickman mit Schlafmütze -->
-    <svg class="figur" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#e8eaf6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="66" cy="52" r="22"/>
-      <!-- Schlafmütze -->
-      <path d="M46,44 Q54,16 86,16 Q98,17 102,26" stroke="#f5d67b" stroke-width="3.6"/>
-      <path d="M45,44 Q66,34 87,42" stroke="#f5d67b" stroke-width="3.6"/>
-      <circle cx="104" cy="30" r="5" fill="#f5d67b" stroke="none"/>
-      <!-- Augen und Lächeln -->
-      <circle cx="58" cy="51" r="2.2" fill="#e8eaf6" stroke="none"/>
-      <circle cx="74" cy="51" r="2.2" fill="#e8eaf6" stroke="none"/>
-      <path d="M58,62 q8,6 16,0" stroke-width="2.6"/>
-      <!-- Körper -->
-      <path d="M66,74 Q68,93 66,112"/>
-      <!-- winkender Arm -->
-      <path d="M66,82 Q88,72 98,56"/>
-      <path d="M104,52 q7,-1 9,-8" stroke-width="2.2" opacity="0.7"/>
-      <!-- anderer Arm -->
-      <path d="M66,82 Q52,94 48,103"/>
-      <!-- Beine -->
-      <path d="M66,112 Q58,127 52,140"/>
-      <path d="M66,112 Q74,127 80,140"/>
+    <!-- winkende Strichfigur mit roter Kappe -->
+    <svg class="figur" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#f0f1f7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="66" cy="54" r="22"/>
+      <path d="M42,48 Q50,24 80,28 Q94,30 94,44 Z" fill="#e8503a" stroke="#e8503a" stroke-width="2"/>
+      <path d="M94,44 q14,-2 20,4" stroke="#e8503a" stroke-width="3.6"/>
+      <circle cx="58" cy="54" r="2.4" fill="#f0f1f7" stroke="none"/>
+      <circle cx="74" cy="54" r="2.4" fill="#f0f1f7" stroke="none"/>
+      <path d="M58,64 q8,6 16,0" stroke-width="2.6"/>
+      <path d="M66,76 Q68,95 66,114"/>
+      <path d="M66,84 Q88,74 98,58"/>
+      <path d="M66,84 Q52,96 48,105"/>
+      <path d="M66,114 Q58,129 52,142"/>
+      <path d="M66,114 Q74,129 80,142"/>
     </svg>
-    <h2>About Us</h2>
+    <h2>What Is Zerr?</h2>
     <p class="ueber-text">
-      At Zerr you'll find calm bedtime stories, sleep meditations –
-      and quiet journeys into life's big questions: What did people do
-      before work existed? How did we live without money? Ideas to wonder
-      about as you drift gently into sleep.
-      Subscribe so you never miss a new episode. 🌟
+      Zerr turns <b>real survival stories</b> and impossible <b>"what if"</b> questions
+      into hand-drawn animations. Every video drops YOU into the moment —
+      trapped underwater, pinned under a boulder, facing a choice no one should
+      ever have to make. All true. All documented. A new story every week.
+      Subscribe so you never miss one. 🔥
     </p>
   </section>
 </main>
 
 <footer>
-  <p>© 2026 Zerr · <a href="https://www.youtube.com/channel/UC2UtMHvZtDHKvmhFZCzZBdA" target="_blank">YouTube Channel</a></p>
-  <p style="margin-top:8px;">Sleep well. 🌙</p>
+  <p>© 2026 Zerr · <a href="https://www.youtube.com/@Zerr-k" target="_blank" rel="noopener">@Zerr-k on YouTube</a></p>
+  <p style="margin-top:8px;">Every story is true.</p>
 </footer>
 
 <script>
 /* ==============================================================
-   ⬇️⬇️⬇️  DEINE VIDEOS – HIER EINTRAGEN  ⬇️⬇️⬇️
-
-   So findest du die Video-ID:
-   Öffne dein Video auf YouTube. Der Link sieht so aus:
-     https://www.youtube.com/watch?v=ABC123xyz45
-   Die Video-ID ist der Teil NACH "v=", also: ABC123xyz45
-
-   Trage jede ID in Anführungszeichen ein, mit Komma dazwischen.
-   Beispiel:
-     const VIDEOS = ["ABC123xyz45", "DEF678uvw90"];
+   ⬇️⬇️⬇️   HIER TRÄGST DU ALLES EIN   ⬇️⬇️⬇️
+   Die Video-ID ist der Teil nach "v=" im YouTube-Link:
+     https://www.youtube.com/watch?v=ABC123xyz45  ->  ABC123xyz45
+   Das oberste Video wird als erstes angezeigt.
    ============================================================== */
 
+/* --- 1) LANGE VIDEOS --- */
 const VIDEOS = [
-  // "HIER_VIDEO_ID_EINFÜGEN",
+  // Aron Ralston geht So. 26.07. um 17:00 live.
+  // Sobald es live ist: die beiden // vor der nächsten Zeile löschen.
+  // { id: "EYfSapN6L5o", titel: "What If Your Arm Was Trapped Under a Boulder for 127 Hours?" },
+  { id: "wDDOxzKFGZQ", titel: "What If You Were Trapped 60 Hours Underwater? (Harrison Okene)" },
+  { id: "EUAE-S2QiNU", titel: "What If You Woke Up a Millionaire Tomorrow?" },
 ];
 
-/* ⬆️⬆️⬆️  MEHR MUSST DU NICHT ÄNDERN  ⬆️⬆️⬆️ */
+/* --- 2) SHORTS --- */
+const SHORTS = [
+  "HtCI_z_GiBU",   // He grabbed the diver's hand after 60 hours underwater
+  "k7icSGrwxMU",   // Sharks found their way inside the sunken ship
+  "FYsWXOi-POw",   // This underwater bathroom cleaned its own air
+  "7EHPl00C9Z0",   // You Can Pause Time. Here's Why You'd Regret It
+];
 
+/* --- 3) NÄCHSTE FOLGE (Teaser) --- */
+const NAECHSTE = {
+  titel: "What Did Humans Do All Day 50,000 Years Ago?",
+  text:  "Same brain. Same body. Same fears. One full day in the Stone Age — from sunrise to the dark. Coming soon.",
+};
+
+/* --- 4) TIKTOK (optional) ---
+   Trag hier deinen TikTok-Namen ein (ohne @), dann erscheint der Knopf.
+   Beispiel: const TIKTOK = "zerr";                                    */
+const TIKTOK = "";
+
+/* ⬆️⬆️⬆️   MEHR MUSST DU NICHT ÄNDERN   ⬆️⬆️⬆️ */
+
+
+/* ---------- Lange Videos aufbauen ---------- */
 const gitter = document.getElementById("video-gitter");
 if (VIDEOS.length === 0) {
-  gitter.innerHTML = '<div class="hinweis-leer" style="grid-column:1/-1;">✨ Our first episodes are coming soon – check back again! ✨</div>';
+  gitter.innerHTML = '<div class="hinweis-leer" style="grid-column:1/-1;">✨ New stories are coming soon – check back again! ✨</div>';
 } else {
-  for (const id of VIDEOS) {
+  for (const v of VIDEOS) {
     const karte = document.createElement("div");
     karte.className = "video-karte";
-    karte.innerHTML =
-      '<div class="video-rahmen"><iframe src="https://www.youtube-nocookie.com/embed/' + id +
-      '" title="YouTube Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+    const rahmen = document.createElement("div");
+    rahmen.className = "video-rahmen";
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + v.id;
+    frame.title = v.titel || "Zerr story";
+    frame.loading = "lazy";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    frame.allowFullscreen = true;
+    rahmen.appendChild(frame);
+    const text = document.createElement("div");
+    text.className = "karte-text";
+    const marke = document.createElement("div");
+    marke.className = "karte-marke";
+    marke.textContent = "True Story";
+    const titel = document.createElement("div");
+    titel.className = "karte-titel";
+    titel.textContent = v.titel || "";
+    text.appendChild(marke);
+    text.appendChild(titel);
+    karte.appendChild(rahmen);
+    karte.appendChild(text);
     gitter.appendChild(karte);
   }
 }
 
-/* Funkelnde Sterne im Hintergrund erzeugen */
-const sternenHimmel = document.getElementById("sterne");
-for (let i = 0; i < 90; i++) {
-  const s = document.createElement("div");
-  s.className = "stern";
-  const groesse = Math.random() * 2.5 + 1;
-  s.style.width = groesse + "px";
-  s.style.height = groesse + "px";
-  s.style.left = Math.random() * 100 + "%";
-  s.style.top = Math.random() * 100 + "%";
-  s.style.animationDelay = Math.random() * 3 + "s";
-  s.style.animationDuration = (2 + Math.random() * 4) + "s";
-  sternenHimmel.appendChild(s);
+/* ---------- Shorts aufbauen ---------- */
+const shortsBox = document.getElementById("shorts-gitter");
+if (SHORTS.length === 0) {
+  document.getElementById("shorts").style.display = "none";
+} else {
+  for (const id of SHORTS) {
+    const karte = document.createElement("div");
+    karte.className = "short-karte";
+    const rahmen = document.createElement("div");
+    rahmen.className = "short-rahmen";
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + id;
+    frame.title = "Zerr short";
+    frame.loading = "lazy";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    frame.allowFullscreen = true;
+    rahmen.appendChild(frame);
+    karte.appendChild(rahmen);
+    shortsBox.appendChild(karte);
+  }
+}
+
+/* ---------- Nächste Folge ---------- */
+if (NAECHSTE && NAECHSTE.titel) {
+  document.getElementById("naechste-titel").textContent = NAECHSTE.titel;
+  document.getElementById("naechste-text").textContent = NAECHSTE.text || "";
+} else {
+  document.getElementById("next").style.display = "none";
+}
+
+/* ---------- TikTok-Knopf ---------- */
+if (TIKTOK) {
+  const a = document.createElement("a");
+  a.className = "kanal-knopf zweit";
+  a.href = "https://www.tiktok.com/@" + TIKTOK;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = "♪ TikTok";
+  document.getElementById("knopf-reihe").appendChild(a);
+}
+
+/* ---------- aufsteigende Funken ---------- */
+const funkenBox = document.getElementById("funken");
+for (let i = 0; i < 40; i++) {
+  const f = document.createElement("div");
+  f.className = "funke";
+  const g = Math.random() * 3 + 1.5;
+  f.style.width = g + "px";
+  f.style.height = g + "px";
+  f.style.left = Math.random() * 100 + "%";
+  f.style.animationDuration = (7 + Math.random() * 9) + "s";
+  f.style.animationDelay = Math.random() * 10 + "s";
+  funkenBox.appendChild(f);
 }
 </script>
 
